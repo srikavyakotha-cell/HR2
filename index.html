@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HR Leave Management Portal</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <main id="loginPage" class="login-page">
+      <section class="login-visual" aria-label="Portal overview">
+        <div class="brand-lockup">
+          <span class="brand-mark">HR</span>
+          <div>
+            <p>Company Portal</p>
+            <h1>Leave Management</h1>
+          </div>
+        </div>
+        <div class="login-copy">
+          <h2>Manage leave requests with clear approvals and real-time records.</h2>
+          <p>Employees can apply and track leave. HR can review requests, manage staff records, and export reports.</p>
+        </div>
+      </section>
+
+      <section class="login-card" aria-labelledby="loginTitle">
+        <div class="login-card-header">
+          <p class="eyebrow">Secure Login</p>
+          <h2 id="loginTitle">Sign in</h2>
+        </div>
+
+        <form id="loginForm" class="stack-form">
+          <label>
+            Email
+            <input id="loginEmail" type="email" autocomplete="email" placeholder="hr@company.com" required />
+          </label>
+          <label>
+            Password
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required />
+          </label>
+          <p id="loginError" class="form-error"></p>
+          <button class="primary-button" type="submit">Login</button>
+        </form>
+
+        <div class="sample-logins">
+          <p class="eyebrow">Sample Accounts</p>
+          <button type="button" data-fill-login="hr@company.com|hr123">HR Manager</button>
+          <button type="button" data-fill-login="john@company.com|john123">John Smith</button>
+          <button type="button" data-fill-login="sarah@company.com|sarah123">Sarah Johnson</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="appShell" class="app-shell hidden">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span class="brand-mark">HR</span>
+          <div>
+            <p>Leave Portal</p>
+            <strong id="roleLabel">Dashboard</strong>
+          </div>
+        </div>
+
+        <nav id="mainNav" class="main-nav" aria-label="Main navigation"></nav>
+
+        <div class="user-panel">
+          <p id="currentUserName"></p>
+          <span id="currentUserEmail"></span>
+          <button id="logoutButton" class="logout-button" type="button">Logout</button>
+        </div>
+      </aside>
+
+      <div class="content-area">
+        <header class="topbar">
+          <button id="sidebarToggle" class="icon-button" type="button" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div>
+            <p class="eyebrow" id="pageEyebrow">Portal</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+        </header>
+
+        <section id="viewRoot" class="view-root" aria-live="polite"></section>
+      </div>
+    </div>
+  </body>
+</html>
